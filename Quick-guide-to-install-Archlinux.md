@@ -57,4 +57,13 @@ Now install grub to the disk
     grub-install /dev/sda
     grub-mkconfig >/boot/grub/grub.cfg
 
+Exit the chroot environment with ctrl + D or
+
+    exit
+
+unmount the partition
+
+    umount /mnt
+
+
 Installation complete. You can now reboot and install more packages in the new OS.
