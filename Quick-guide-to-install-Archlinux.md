@@ -1,3 +1,14 @@
+Download the archlinux iso and dd it into your flash drive
+
+    dd if=archlinux...iso of=/dev/sdb bs=1M
+
+Use the usb drive to boot your target machine
+
+connect to internet in the live OS. You may need dhcpcd or wifi-menu
+
+    dhcpcd eno1
+    wifi-menu
+
 Create a DOS partition table with one primary partition
 
     fdisk /dev/sda
@@ -12,9 +23,14 @@ mount xfs to /mnt
 
 install packages to /mnt
 
-    pacstrap /mnt base base-devel grub intel-ucode openssh vim bash-completion tree time
-    pacstrap /mnt tig rsync wget curl colordiff bc dmidecode lsof
+    pacstrap /mnt base base-devel grub intel-ucode openssh vim bash-completion
+    pacstrap /mnt tig rsync wget curl colordiff bc dmidecode lsof tree time
     pacstrap /mnt vim-minibufexpl vim-nerdtree vim-supertab vim-tagbar
+
+maybe more packages if you need wifi/gnome on the new OS
+
+    pacstrap /mnt wifi-menu dialog
+    pacstrap /mnt gnome-shell gdm
 
 prepare fstab
 
@@ -41,4 +57,4 @@ Now install grub to the disk
     grub-install /dev/sda
     grub-mkconfig >/boot/grub/grub.cfg
 
-basic install complete. You can now reboot.
+Installation complete. You can now reboot and install more packages in the new OS.
