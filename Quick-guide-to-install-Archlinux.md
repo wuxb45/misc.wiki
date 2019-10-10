@@ -23,14 +23,16 @@ mount xfs to /mnt
 
 install packages to /mnt
 
+    pacstrap /mnt linux xfsprogs
     pacstrap /mnt base base-devel grub intel-ucode openssh vim bash-completion
     pacstrap /mnt tig rsync wget curl colordiff bc dmidecode lsof tree time
     pacstrap /mnt vim-minibufexpl vim-nerdtree vim-supertab vim-tagbar
+    pacstrap /mnt efibootmgr
 
 maybe more packages if you need wifi/gnome on the new OS
 
     pacstrap /mnt wifi-menu dialog
-    pacstrap /mnt gnome-shell gdm
+    pacstrap /mnt gnome gdm
 
 prepare fstab
 
@@ -42,7 +44,6 @@ now work in the chroot env
 
 Execute this in the chroot environment:
 
-    pacman -R --noconfirm vi
     ln -s /usr/bin/vim /usr/bin/vi
     passwd                            # create root password
     vi /etc/hostname                  # edit hostname (optional)
@@ -52,7 +53,7 @@ Execute this in the chroot environment:
     systemctl enable sshd systemd-timesyncd
     ln -sf /usr/share/zoneinfo/America/Chicago /etc/localtime
 
-Now install grub to the disk
+Now install grub to the disk (mbr)
 
     grub-install /dev/sda
     grub-mkconfig >/boot/grub/grub.cfg
